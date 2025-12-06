@@ -1,0 +1,114 @@
+---
+title: Getting Started
+description: Step-by-step guide to setting up your Minance documentation workspace
+---
+
+Getting started with Minance is straightforward. This guide will walk you through creating your account, setting up your first project, and publishing your first documentation page.
+
+Whether you're new to documentation platforms or migrating from another tool, these steps will have you up and running quickly.
+
+<Steps>
+  <Step title="Sign Up" icon="user">
+    Visit minance.com and click "Get Started" to create your free account. Provide your email address and choose a secure password.
+    
+    <CodeGroup tabs="Browser,Curl">
+      ````bash
+      # In your browser, navigate to:
+      https://minance.com/signup
+      
+      # Fill out the registration form
+      ````
+      ````bash
+      curl -X POST https://api.minance.com/auth/signup \
+        -H "Content-Type: application/json" \
+        -d '{"email":"user@example.com","password":"securepass123"}'
+      ````
+    </CodeGroup>
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification email and click the confirmation link to activate your account.
+  </Step>
+  <Step title="Create Workspace" icon="folder">
+    After verification, create your first workspace. Choose a name that reflects your project or organization.
+    
+    <Callout kind="info">
+      Workspaces help you organize documentation for different projects or teams.
+    </Callout>
+  </Step>
+  <Step title="Invite Team Members" icon="users">
+    Add collaborators by entering their email addresses. Assign appropriate permissions for your team.
+  </Step>
+</Steps>
+
+## Setting Up Your First Project
+
+<Columns cols={2}>
+  <Card title="Project Basics" icon="settings" href="#project-basics">
+    Learn about project settings and configuration options.
+  </Card>
+  <Card title="Import Existing Docs" icon="upload" href="#import-docs">
+    Bring your existing documentation into Minance.
+  </Card>
+</Columns>
+
+### Project Basics
+
+When creating a new project, consider these key settings:
+
+| Setting | Description | Example |
+|---------|-------------|---------|
+| Project Name | Display name for your documentation | `API Documentation` |
+| Slug | URL-friendly identifier | `api-docs` |
+| Visibility | Public or private access | `Private` |
+| Theme | Color scheme and branding | `Default` |
+
+<Tabs>
+  <Tab title="Basic Setup" icon="settings">
+    Configure basic project information and access controls.
+  </Tab>
+  <Tab title="Advanced Options" icon="sliders">
+    Set up custom domains, integrations, and permissions.
+  </Tab>
+</Tabs>
+
+## Writing Your First Page
+
+<Expandable title="Markdown Basics" default-open="false">
+  Minance supports standard Markdown syntax for formatting your documentation.
+  
+  <ExpandableGroup>
+    <Expandable title="Headers" default-open="false">
+      Use `#` for headings: `# H1`, `## H2`, `### H3`
+    </Expandable>
+    <Expandable title="Lists" default-open="false">
+      Create ordered (`1.`) or unordered (`-`) lists
+    </Expandable>
+    <Expandable title="Links" default-open="false">
+      `[Link Text](URL)` for hyperlinks
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+<Callout kind="tip">
+  Use the live preview feature to see how your Markdown renders in real-time.
+</Callout>
+
+## Publishing and Sharing
+
+Once your documentation is ready, publish it to make it accessible to your audience.
+
+<Steps>
+  <Step title="Review Content" icon="eye">
+    Proofread your documentation and ensure all links work correctly.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Click the publish button to make your docs live.
+  </Step>
+  <Step title="Share Link" icon="share-2">
+    Copy the public URL and share it with your users.
+  </Step>
+</Steps>
+
+<Callout kind="success">
+  Congratulations! You've successfully set up your Minance workspace and published your first documentation.
+</Callout>

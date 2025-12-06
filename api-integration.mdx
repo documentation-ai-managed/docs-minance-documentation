@@ -1,0 +1,199 @@
+---
+title: API Integration
+description: Guide to integrating Minance with external systems and APIs
+---
+
+Minance provides robust API integration capabilities to connect your documentation platform with other tools and services.
+
+This guide covers authentication, webhook configuration, and common integration patterns for seamless workflow automation.
+
+<Columns cols={2}>
+  <Card title="REST API" icon="code" href="#rest-api">
+    Programmatic access to Minance features.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="#webhooks">
+    Real-time notifications for documentation changes.
+  </Card>
+</Columns>
+
+## Authentication
+
+<Steps>
+  <Step title="Generate API Key" icon="key">
+    Create an API key in your Minance account settings.
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Configure the key's access level and scope.
+  </Step>
+  <Step title="Secure Storage" icon="lock">
+    Store the key securely and rotate regularly.
+  </Step>
+</Steps>
+
+### API Key Usage
+
+<CodeGroup tabs="cURL,Python,JavaScript">
+  ````bash
+  curl -X GET https://api.minance.com/v1/projects \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json"
+  ````
+  ````python
+  import requests
+  
+  headers = {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  }
+  
+  response = requests.get('https://api.minance.com/v1/projects', headers=headers)
+  print(response.json())
+  ````
+  ````javascript
+  const apiKey = 'YOUR_API_KEY';
+  const headers = {
+    'Authorization': `Bearer ${apiKey}`,
+    'Content-Type': 'application/json'
+  };
+  
+  fetch('https://api.minance.com/v1/projects', { headers })
+    .then(response => response.json())
+    .then(data => console.log(data));
+  ````
+</CodeGroup>
+
+<Callout kind="alert">
+  Never commit API keys to version control. Use environment variables or secure key management systems.
+</Callout>
+
+## REST API Endpoints
+
+<Tabs>
+  <Tab title="Projects" icon="folder">
+    Manage documentation projects programmatically.
+    
+    | Method | Endpoint | Description |
+    |--------|----------|-------------|
+    | GET | `/v1/projects` | List all projects |
+    | POST | `/v1/projects` | Create new project |
+    | GET | `/v1/projects/{id}` | Get project details |
+    | PUT | `/v1/projects/{id}` | Update project |
+    | DELETE | `/v1/projects/{id}` | Delete project |
+  </Tab>
+  <Tab title="Documents" icon="file-text">
+    Work with individual documentation pages.
+    
+    <Expandable title="Document Operations" default-open="false">
+      Create, read, update, and delete documentation content via API.
+      
+      <CodeGroup tabs="Create,Update">
+        ````json
+        {
+          "title": "New Document",
+          "content": "# Welcome\n\nThis is a new document.",
+          "project_id": "123"
+        }
+        ````
+        ````json
+        {
+          "content": "# Updated Document\n\nUpdated content here."
+        }
+        ````
+      </CodeGroup>
+    </Expandable>
+  </Tab>
+  <Tab title="Users" icon="users">
+    Manage user accounts and permissions.
+  </Tab>
+</Tabs>
+
+## Webhooks
+
+<Expandable title="Webhook Configuration" default-open="true">
+  Set up webhooks to receive real-time notifications when documentation changes.
+  
+  <Steps>
+    <Step title="Create Webhook" icon="plus">Define webhook URL and events to monitor.</Step>
+    <Step title="Test Connection" icon="check">Send test payload to verify endpoint.</Step>
+    <Step title="Handle Events" icon="code">Process incoming webhook payloads.</Step>
+  </Steps>
+</Expandable>
+
+### Supported Events
+
+| Event | Trigger | Payload |
+|-------|---------|---------|
+| `document.created` | New page created | Document metadata |
+| `document.updated` | Content modified | Changes summary |
+| `document.published` | Page published | Publication details |
+| `project.settings_changed` | Settings updated | Changed fields |
+
+<CodeGroup tabs="Payload Example,Handler Code">
+  ````json
+  {
+    "event": "document.updated",
+    "project_id": "123",
+    "document_id": "456",
+    "changes": {
+      "title": "Updated Title",
+      "modified_at": "2024-01-15T10:30:00Z"
+    }
+  }
+  ````
+  ````javascript
+  app.post('/webhook', (req, res) => {
+    const { event, project_id, document_id } = req.body;
+    
+    switch (event) {
+      case 'document.updated':
+        console.log(`Document ${document_id} in project ${project_id} was updated`);
+        // Trigger deployment or notification
+        break;
+      default:
+        console.log('Unhandled event:', event);
+    }
+    
+    res.status(200).send('OK');
+  });
+  ````
+</CodeGroup>
+
+<Callout kind="tip">
+  Use webhook signatures to verify that payloads come from Minance and haven't been tampered with.
+</Callout>
+
+## Common Integration Patterns
+
+<ExpandableGroup>
+  <Expandable title="CI/CD Pipeline" default-open="false">
+    Automatically update documentation when code changes.
+  </Expandable>
+  <Expandable title="Slack Notifications" default-open="false">
+    Get notified in Slack when documentation is published.
+  </Expandable>
+  <Expandable title="Git Sync" default-open="false">
+    Keep documentation in sync with Git repositories.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Check our integration marketplace for pre-built connectors to popular tools.
+</Callout>
+
+## Error Handling
+
+<Expandable title="API Error Responses" default-open="false">
+  Understand common error codes and how to handle them.
+  
+  | Status Code | Error | Resolution |
+  |-------------|-------|------------|
+  | 401 | Unauthorized | Check API key |
+  | 403 | Forbidden | Verify permissions |
+  | 404 | Not Found | Confirm resource exists |
+  | 429 | Rate Limited | Implement backoff |
+  | 500 | Server Error | Contact support |
+</Expandable>
+
+<Callout kind="success">
+  With proper API integration, Minance becomes a central hub for your documentation workflow.
+</Callout>

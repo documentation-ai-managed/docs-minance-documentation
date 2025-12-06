@@ -1,0 +1,173 @@
+---
+title: Configuration
+description: Comprehensive guide to configuring Minance for your documentation needs
+---
+
+Configuring Minance properly ensures your documentation platform meets your team's requirements and integrates seamlessly with your workflow.
+
+This guide covers project settings, user permissions, integrations, and advanced customization options.
+
+<Columns cols={3}>
+  <Card title="Project Settings" icon="settings" href="#project-settings">
+    Configure your documentation project basics.
+  </Card>
+  <Card title="User Management" icon="users" href="#user-management">
+    Manage team members and permissions.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect external tools and services.
+  </Card>
+</Columns>
+
+## Project Settings
+
+<Expandable title="Basic Configuration" default-open="true">
+  Start with fundamental project settings that define your documentation's behavior.
+  
+  <ExpandableGroup>
+    <Expandable title="General Settings" default-open="false">
+      Set project name, description, and visibility (public or private).
+    </Expandable>
+    <Expandable title="URL Configuration" default-open="false">
+      Customize your documentation URL with custom domains or subdomains.
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+<Tabs>
+  <Tab title="General" icon="settings">
+    Configure basic project information and metadata.
+    
+    | Setting | Description | Default |
+    |---------|-------------|---------|
+    | Name | Display name | Project Name |
+    | Description | Brief overview | Empty |
+    | Visibility | Public/Private | Private |
+    | Language | Primary language | English |
+  </Tab>
+  <Tab title="Branding" icon="palette">
+    Customize colors, logos, and themes to match your brand.
+    
+    <CodeGroup tabs="CSS,JSON">
+      ````css
+      :root {
+        --brand-color: #3B82F6;
+        --text-color: #374151;
+        --background-color: #ffffff;
+      }
+      ````
+      ````json
+      {
+        "colors": {
+          "primary": "#3B82F6",
+          "secondary": "#6B7280"
+        }
+      }
+      ````
+    </CodeGroup>
+  </Tab>
+  <Tab title="SEO" icon="search">
+    Optimize your documentation for search engines.
+  </Tab>
+</Tabs>
+
+## User Management and Permissions
+
+<Steps>
+  <Step title="Invite Users" icon="user-plus">
+    Add team members by email and assign roles.
+  </Step>
+  <Step title="Set Permissions" icon="shield">
+    Define what each user can do in the project.
+    
+    <Callout kind="info">
+      Minance supports granular permissions for different user roles.
+    </Callout>
+  </Step>
+  <Step title="Manage Access" icon="key">
+    Control who can view, edit, or publish documentation.
+  </Step>
+</Steps>
+
+### Permission Levels
+
+| Role | View | Edit | Publish | Admin |
+|------|------|------|---------|-------|
+| Viewer | ✓ | ✗ | ✗ | ✗ |
+| Editor | ✓ | ✓ | ✗ | ✗ |
+| Publisher | ✓ | ✓ | ✓ | ✗ |
+| Admin | ✓ | ✓ | ✓ | ✓ |
+
+<Expandable title="Advanced Permissions" default-open="false">
+  For larger teams, you can create custom permission sets and assign them to specific users or groups.
+  
+  <ExpandableGroup>
+    <Expandable title="Group Permissions" default-open="false">
+      Assign permissions to user groups rather than individuals.
+    </Expandable>
+    <Expandable title="API Access" default-open="false">
+      Control programmatic access to your documentation.
+    </Expandable>
+  </ExpandableGroup>
+</Expandable>
+
+## Integrations
+
+Connect Minance with your favorite tools to streamline your workflow.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Sync documentation with GitHub repositories.
+    
+    ```json
+    {
+      "integration": {
+        "provider": "github",
+        "repository": "org/docs",
+        "branch": "main",
+        "token": "ghp_..."
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Slack" icon="message-square">
+    Get notifications and updates in Slack channels.
+  </Tab>
+  <Tab title="Webhook" icon="webhook">
+    Trigger custom actions when documentation changes.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use webhooks to automate deployment pipelines when documentation is updated.
+</Callout>
+
+## Advanced Configuration
+
+<Expandable title="Custom Domains" default-open="false">
+  Set up custom domains for your documentation to match your brand.
+  
+  <Steps>
+    <Step title="Purchase Domain" icon="globe">Acquire a domain from a registrar.</Step>
+    <Step title="Configure DNS" icon="settings">Add CNAME records pointing to Minance.</Step>
+    <Step title="Verify Setup" icon="check">Test the custom domain configuration.</Step>
+  </Steps>
+</Expandable>
+
+<Callout kind="alert">
+  Custom domain setup requires DNS changes that may take up to 24 hours to propagate.
+</Callout>
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Permission Issues" default-open="false">
+    If users can't access certain features, check their role assignments.
+  </Expandable>
+  <Expandable title="Integration Failures" default-open="false">
+    Verify API keys and connection settings for external integrations.
+  </Expandable>
+  <Expandable title="Performance Problems" default-open="false">
+    Optimize large documentation sets by organizing content into sections.
+  </Expandable>
+</ExpandableGroup>
